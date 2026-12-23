@@ -1,0 +1,451 @@
+/* ==========================================================================
+   Portafolio Académico — Diseño Web 1
+   Design tokens derived from .stitch/DESIGN.md & Stitch screen 9063085216f2
+   ========================================================================== */
+
+:root {
+  --color-bg: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1EFEA;
+  --color-ink: #18181B;
+  --color-ink-secondary: #52525B;
+  --color-border: #E4E2DC;
+  --color-border-subtle: rgba(228, 226, 220, 0.8);
+  --color-accent: #1E3A5F;
+  --color-accent-deep: #132844;
+  --color-accent-tint: #EDF2F7;
+
+  --font-display: 'Newsreader', 'Iowan Old Style', 'Book Antiqua', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 4px;
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-card-hover: 0 10px 24px -12px rgba(30, 58, 95, 0.14), 0 2px 6px rgba(24, 24, 27, 0.04);
+
+  --container-max: 1120px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #D5E3FF;
+  color: #001C3B;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* ==========================================================================
+   Top Institutional Strip
+   ========================================================================== */
+
+.site-header {
+  width: 100%;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 1rem;
+}
+
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+}
+
+/* ==========================================================================
+   Main & Centered Hero
+   ========================================================================== */
+
+.site-main {
+  flex: 1;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(3rem, 6vw, 4.75rem) clamp(2.5rem, 5vw, 3.75rem);
+  animation: fadeIn 500ms var(--ease-editorial) both;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5.2vw, 3.7rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.hero-rule {
+  width: 3rem;
+  height: 1px;
+  background-color: var(--color-accent);
+  margin-block: 1.45rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  color: var(--color-ink-secondary);
+  max-width: 56ch;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Projects Section & 2x2 Architectural Grid
+   ========================================================================== */
+
+.projects {
+  padding-bottom: clamp(3.5rem, 7vw, 5.25rem);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.section-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+/* ==========================================================================
+   Project Cards
+   ========================================================================== */
+
+.project-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: clamp(1.35rem, 2.6vw, 1.9rem);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform 240ms var(--ease-editorial),
+    border-color 220ms var(--ease-editorial),
+    box-shadow 240ms var(--ease-editorial);
+  animation: revealUp 520ms var(--ease-editorial) var(--delay, 0ms) both;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms var(--ease-editorial);
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.project-card:hover::before,
+.project-card:focus-within::before {
+  transform: scaleX(1);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.45rem;
+}
+
+.card-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-secondary);
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  background-color: var(--color-surface-muted);
+  padding: 0.3rem 0.65rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.card-badge--featured {
+  color: var(--color-accent);
+  background-color: var(--color-accent-tint);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.1vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
+  color: var(--color-ink);
+  margin-bottom: 0.8rem;
+}
+
+.card-description {
+  font-size: 0.92rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.65;
+  margin-bottom: 1.55rem;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.card-domain {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding-inline: 0.15rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 200ms var(--ease-editorial);
+}
+
+/* Make the entire card clickable while preserving accessible anchor semantics */
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card-link:hover {
+  color: var(--color-accent-deep);
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.project-card:has(.card-link:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.link-arrow {
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.project-card:hover .link-arrow,
+.project-card:focus-within .link-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   Minimal Academic Footer
+   ========================================================================== */
+
+.site-footer {
+  width: 100%;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  padding-block: 1.85rem;
+  text-align: center;
+}
+
+.footer-text {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-secondary);
+}
+
+/* ==========================================================================
+   Motion & Reduced Motion
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-description {
+    margin-bottom: 1.35rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  .card-meta {
+    flex-wrap: wrap;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .card-domain {
+    max-width: 100%;
+  }
+}

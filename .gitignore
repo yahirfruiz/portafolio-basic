@@ -1,0 +1,9 @@
+# Stitch local design assets and metadata
+.stitch/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
